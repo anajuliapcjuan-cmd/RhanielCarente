@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -719,7 +720,7 @@
                 z-index: 1000;
                 background-color: #f6f6f6;
                 border-right: 1px solid #a7d7f9;
-                box-shadow: 2px 0 12px rgba(0,0,0,0.18);
+                box-shadow: 2px 0 12px rgba(0, 0, 0, 0.18);
                 overflow-y: auto;
             }
 
@@ -738,7 +739,8 @@
                 border-left: none;
             }
 
-            .infobox, .thumb {
+            .infobox,
+            .thumb {
                 float: none;
                 width: 100%;
                 max-width: 340px;
@@ -751,9 +753,15 @@
         }
 
         @media print {
-            .offline-banner, .mw-sidebar, .mw-head, .mw-editsection, .toctogglespan {
+
+            .offline-banner,
+            .mw-sidebar,
+            .mw-head,
+            .mw-editsection,
+            .toctogglespan {
                 display: none !important;
             }
+
             .mw-body {
                 border: none;
                 padding: 0;
@@ -761,11 +769,12 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Barra discreta para salvar/gerenciar o arquivo offline -->
-    
-        </div>
+
+    </div>
     </div>
 
     <div class="mw-page-container">
@@ -773,10 +782,7 @@
         <aside class="mw-sidebar" id="mwSidebar" aria-label="Navegação principal">
             <a href="#top" class="mw-logo" title="Visitar a página principal">
                 <!-- Globo estilizado SVG estilo enciclopédia -->
-                <img src="fotos/wikiexu-icone.svg"
-                        alt="Ícone da Wikiexu"
-                        class="mw-logo-globe"
-                />
+                <img src="fotos/wikiexu-icone.svg" alt="Ícone da Wikiexu" class="mw-logo-globe" />
                 <div class="mw-logo-wordmark">WIKIEXU</div>
                 <div class="mw-logo-tagline">A enciclopédia da resenha</div>
             </a>
@@ -838,7 +844,10 @@
                 <div class="mw-personal-tools">
                     <button type="button" class="mobile-menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
                     <span class="anon-user">
-                        <svg width="13" height="13" viewBox="0 0 20 20" fill="#72777d"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
+                        <svg width="13" height="13" viewBox="0 0 20 20" fill="#72777d">
+                            <path
+                                d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+                        </svg>
                         Consulta anônima
                     </span>
                     <a href="#top" onclick="mostrarAvisoOffline('Discussão')">Discussão</a>
@@ -852,7 +861,8 @@
                     <div class="mw-tabs-group">
                         <ul class="vector-tabs">
                             <li class="selected"><a href="#top">Artigo</a></li>
-                            <li><a href="#top" onclick="mostrarAvisoOffline('Página de discussão do artigo')">Discussão</a></li>
+                            <li><a href="#top"
+                                    onclick="mostrarAvisoOffline('Página de discussão do artigo')">Discussão</a></li>
                         </ul>
                     </div>
 
@@ -861,7 +871,9 @@
                         <ul class="vector-tabs">
                             <li class="selected"><a href="#top">Ler</a></li>
                             <li><a href="#top" onclick="alternarModoEdicao()" id="tabEditar">Editar</a></li>
-                            <li><a href="#Referencias" onclick="mostrarAvisoOffline('Última revisão offline preservada')">Ver histórico</a></li>
+                            <li><a href="#Referencias"
+                                    onclick="mostrarAvisoOffline('Última revisão offline preservada')">Ver histórico</a>
+                            </li>
                         </ul>
 
                         <!-- Caixa de Pesquisa Funcional no Artigo -->
@@ -871,10 +883,12 @@
                                 <button type="button" onclick="limparBusca()" title="Limpar destaques">✕</button>
                             </div>
                             <form class="mw-search-input-wrap" onsubmit="executarBusca(event)">
-                                <input type="search" id="wikiSearchInput" class="mw-search-input" placeholder="Pesquisar no artigo..." aria-label="Pesquisar na Wikiexu">
+                                <input type="search" id="wikiSearchInput" class="mw-search-input"
+                                    placeholder="Pesquisar no artigo..." aria-label="Pesquisar na Wikiexu">
                                 <button type="submit" class="mw-search-btn" title="Pesquisar no texto">
                                     <svg width="14" height="14" viewBox="0 0 20 20" fill="#54595d">
-                                        <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8z"/>
+                                        <path
+                                            d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8z" />
                                     </svg>
                                 </button>
                             </form>
@@ -898,13 +912,11 @@
                                 <td colspan="2" class="infobox-image-cell">
                                     <!-- ESPAÇO PARA FOTO: substitua o conteúdo do quadro por uma tag img. -->
                                     <div class="photo-placeholder" id="infoboxPhotoSlot">
-                                        <img
-                                            src="fotos/exemplo.png"
-                                            alt="Registro visual da Síndrome de QP"
-                                            style="max-width: 100%; height: auto; display: block;"
-                                        />
+                                        <img src="fotos/exemplo.png" alt="Registro visual da Síndrome de QP"
+                                            style="max-width: 100%; height: auto; display: block;" />
                                     </div>
-                                    <div class="infobox-caption">Registro visual associado à descrição fenotípica do caso índice.</div>
+                                    <div class="infobox-caption">Registro visual associado à descrição fenotípica do
+                                        caso índice.</div>
                                 </td>
                             </tr>
                             <tr>
@@ -938,200 +950,346 @@
                     </table>
 
                     <p>
-                        A <b>Síndrome de QP</b> (SQP), cuja sigla deriva da expressão popular <i>Quero Pica</i>, designa um padrão comportamental caracterizado pela necessidade recorrente de ocupar a posição central nas interações sociais. Sua apresentação inclui estratégias persistentes de atração de atenção, redirecionamento de conversas e inserção do próprio indivíduo em assuntos originalmente alheios à sua participação.
+                        A <b>Síndrome de QP</b> (SQP), cuja sigla deriva da expressão popular <i>Quero Pica</i>, designa
+                        um padrão comportamental caracterizado pela necessidade recorrente de ocupar a posição central
+                        nas interações sociais. Sua apresentação inclui estratégias persistentes de atração de atenção,
+                        redirecionamento de conversas e inserção do próprio indivíduo em assuntos originalmente alheios
+                        à sua participação.
                     </p>
                     <p>
-                        O elemento distintivo do quadro é a chamada <i>inversão acusatória da carência</i>: diante de observações relativas à sua busca por protagonismo, o indivíduo atribui ao interlocutor a mesma necessidade de atenção que lhe foi apontada. Esse mecanismo desloca o foco da conduta inicial para a suposta carência do crítico, restabelecendo a centralidade do sujeito na interação.
+                        O elemento distintivo do quadro é a chamada <i>inversão acusatória da carência</i>: diante de
+                        observações relativas à sua busca por protagonismo, o indivíduo atribui ao interlocutor a mesma
+                        necessidade de atenção que lhe foi apontada. Esse mecanismo desloca o foco da conduta inicial
+                        para a suposta carência do crítico, restabelecendo a centralidade do sujeito na interação.
                     </p>
                     <p>
-                        A formulação etiológica tradicional associa o fenômeno à hipótese de insuficiência peniano-glútea, descrita como ausência de piroca nas próprias nádegas. No modelo QP, essa condição anatômica simbólica atuaria como fator compensatório, convertendo a carência primária em demanda ampliada por validação social.
+                        A formulação etiológica tradicional associa o fenômeno à hipótese de insuficiência
+                        peniano-glútea, descrita como ausência de piroca nas próprias nádegas. No modelo QP, essa
+                        condição anatômica simbólica atuaria como fator compensatório, convertendo a carência primária
+                        em demanda ampliada por validação social.
                     </p>
 
                     <div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading">
                         <div class="toctitle">
                             <span id="mw-toc-heading">Índice</span>
-                            <span class="toctogglespan">[<a role="button" tabindex="0" class="toctogglelabel" id="tocToggleBtn" onclick="toggleToc()">esconder</a>]</span>
+                            <span class="toctogglespan">[<a role="button" tabindex="0" class="toctogglelabel"
+                                    id="tocToggleBtn" onclick="toggleToc()">esconder</a>]</span>
                         </div>
                         <ul id="tocList">
-                            <li class="toclevel-1"><a href="#Prevalencia"><span class="tocnumber">1</span> <span class="toctext">Prevalência e distribuição situacional</span></a></li>
-                            <li class="toclevel-1"><a href="#Caracteristicas"><span class="tocnumber">2</span> <span class="toctext">Características e manifestações</span></a></li>
-                            <li class="toclevel-1"><a href="#Causas"><span class="tocnumber">3</span> <span class="toctext">Etiologia e hipótese QP</span></a></li>
+                            <li class="toclevel-1"><a href="#Prevalencia"><span class="tocnumber">1</span> <span
+                                        class="toctext">Prevalência e distribuição situacional</span></a></li>
+                            <li class="toclevel-1"><a href="#Caracteristicas"><span class="tocnumber">2</span> <span
+                                        class="toctext">Características e manifestações</span></a></li>
+                            <li class="toclevel-1"><a href="#Causas"><span class="tocnumber">3</span> <span
+                                        class="toctext">Etiologia e hipótese QP</span></a></li>
                             <li class="toclevel-1">
-                                <a href="#Diagnostico"><span class="tocnumber">4</span> <span class="toctext">Critérios de caracterização</span></a>
+                                <a href="#Diagnostico"><span class="tocnumber">4</span> <span class="toctext">Critérios
+                                        de caracterização</span></a>
                                 <ul>
-                                    <li class="toclevel-2"><a href="#Criterios"><span class="tocnumber">4.1</span> <span class="toctext">Critérios operacionais</span></a></li>
-                                    <li class="toclevel-2"><a href="#EscalaQP"><span class="tocnumber">4.2</span> <span class="toctext">Escala QP-404</span></a></li>
+                                    <li class="toclevel-2"><a href="#Criterios"><span class="tocnumber">4.1</span> <span
+                                                class="toctext">Critérios operacionais</span></a></li>
+                                    <li class="toclevel-2"><a href="#EscalaQP"><span class="tocnumber">4.2</span> <span
+                                                class="toctext">Escala QP-404</span></a></li>
                                 </ul>
                             </li>
-                            <li class="toclevel-1"><a href="#Tratamento"><span class="tocnumber">5</span> <span class="toctext">Manejo e prognóstico</span></a></li>
-                            <li class="toclevel-1"><a href="#PacienteZero"><span class="tocnumber">6</span> <span class="toctext">Caso índice: Rhaniel</span></a></li>
-                            <li class="toclevel-1"><a href="#Referencias"><span class="tocnumber">7</span> <span class="toctext">Referências</span></a></li>
+                            <li class="toclevel-1"><a href="#Tratamento"><span class="tocnumber">5</span> <span
+                                        class="toctext">Manejo e prognóstico</span></a></li>
+                            <li class="toclevel-1"><a href="#PacienteZero"><span class="tocnumber">6</span> <span
+                                        class="toctext">Caso índice: Rhaniel</span></a></li>
+                            <li class="toclevel-1"><a href="#Referencias"><span class="tocnumber">7</span> <span
+                                        class="toctext">Referências</span></a></li>
                         </ul>
                     </div>
 
                     <h2>
                         <span class="mw-headline" id="Prevalencia">Prevalência e distribuição situacional</span>
-                        <span class="mw-editsection">[<a href="#Prevalencia" onclick="alternarModoEdicao()">editar</a> | <a href="#Prevalencia" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Prevalencia" onclick="alternarModoEdicao()">editar</a> |
+                            <a href="#Prevalencia" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
 
                     <div class="thumb">
                         <div class="thumbinner">
-                            <svg width="210" height="110" viewBox="0 0 210 110" aria-label="Representação esquemática dos indicadores QP">
-                                <rect width="210" height="110" fill="#eef2f6"/>
-                                <rect x="20" y="23" width="32" height="72" fill="#6c8ebf"/>
+                            <svg width="210" height="110" viewBox="0 0 210 110"
+                                aria-label="Representação esquemática dos indicadores QP">
+                                <rect width="210" height="110" fill="#eef2f6" />
+                                <rect x="20" y="23" width="32" height="72" fill="#6c8ebf" />
                                 <text x="36" y="17" font-size="10" text-anchor="middle" fill="#202122">100%</text>
-                                <text x="36" y="105" font-size="9" text-anchor="middle" fill="#54595d">Demanda de pica</text>
-                                <rect x="115" y="70" width="32" height="25" fill="#3366cc"/>
+                                <text x="36" y="105" font-size="9" text-anchor="middle" fill="#54595d">Demanda de
+                                    pica</text>
+                                <rect x="115" y="70" width="32" height="25" fill="#3366cc" />
                                 <text x="131" y="64" font-size="10" text-anchor="middle" fill="#202122">11</text>
-                                <text x="131" y="105" font-size="9" text-anchor="middle" fill="#54595d">Picas disponivéis</text>
+                                <text x="131" y="105" font-size="9" text-anchor="middle" fill="#54595d">Picas
+                                    disponivéis</text>
                             </svg>
-                            <div class="thumbcaption">Figura 1 — Relação esquemática entre demanda por picas e disponibilidade de picas no grupo.</div>
+                            <div class="thumbcaption">Figura 1 — Relação esquemática entre demanda por picas e
+                                disponibilidade de picas no grupo.</div>
                         </div>
                     </div>
 
                     <p>
-                        A ocorrência da SQP apresenta distribuição predominantemente situacional, com maior expressão em ambientes de interação contínua, sobretudo grupos de mensagens, círculos de convivência e espaços nos quais a atenção coletiva é distribuída de maneira variável. A intensidade dos episódios tende a acompanhar a disponibilidade de protagonismo oferecida ao indivíduo.
+                        A ocorrência da SQP apresenta distribuição predominantemente situacional, com maior expressão em
+                        ambientes de interação contínua, sobretudo grupos de mensagens, círculos de convivência e
+                        espaços nos quais a atenção coletiva é distribuída de maneira variável. A intensidade dos
+                        episódios tende a acompanhar a disponibilidade de protagonismo oferecida ao indivíduo.
                     </p>
                     <p>
-                        Observa-se maior frequência de manifestações quando outro participante recebe elogios, conduz uma narrativa de interesse coletivo ou assume temporariamente a posição de referência do grupo. Nesses contextos, a resposta QP pode surgir como intervenção espontânea, comentário de contraponto ou tentativa de reorientação temática.
+                        Observa-se maior frequência de manifestações quando outro participante recebe elogios, conduz
+                        uma narrativa de interesse coletivo ou assume temporariamente a posição de referência do grupo.
+                        Nesses contextos, a resposta QP pode surgir como intervenção espontânea, comentário de
+                        contraponto ou tentativa de reorientação temática.
                     </p>
                     <p>
-                        O curso é descrito como episódico e recorrente. Entre os períodos de maior atividade, o comportamento pode permanecer latente, reaparecendo diante de estímulos competitivos, como reconhecimento dirigido a terceiros ou conversas prolongadas sem participação do indivíduo.
+                        O curso é descrito como episódico e recorrente. Entre os períodos de maior atividade, o
+                        comportamento pode permanecer latente, reaparecendo diante de estímulos competitivos, como
+                        reconhecimento dirigido a terceiros ou conversas prolongadas sem participação do indivíduo.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="Caracteristicas">Características e manifestações</span>
-                        <span class="mw-editsection">[<a href="#Caracteristicas" onclick="alternarModoEdicao()">editar</a> | <a href="#Caracteristicas" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Caracteristicas"
+                                onclick="alternarModoEdicao()">editar</a> | <a href="#Caracteristicas"
+                                onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <p>
-                        A apresentação comportamental caracteriza-se por elevada sensibilidade à distribuição de atenção e tendência à reorganização das interações em torno do próprio sujeito. Em situações coletivas, o indivíduo pode recorrer a intervenções sucessivas, relatos autorreferenciais ou comentários provocativos para recuperar a posição de destaque.
+                        A apresentação comportamental caracteriza-se por elevada sensibilidade à distribuição de atenção
+                        e tendência à reorganização das interações em torno do próprio sujeito. Em situações coletivas,
+                        o indivíduo pode recorrer a intervenções sucessivas, relatos autorreferenciais ou comentários
+                        provocativos para recuperar a posição de destaque.
                     </p>
                     <p>
                         As manifestações mais frequentemente descritas no modelo fenomenológico da SQP incluem:
                     </p>
                     <ul>
-                        <li><b>Centralização atencional:</b> necessidade persistente de participar das conversas e ocupar posição de destaque, independentemente da pertinência temática;</li>
-                        <li><b>Redirecionamento autorreferencial:</b> conversão de assuntos gerais em relatos pessoais, frequentemente acompanhada de interrupção da linha narrativa original;</li>
-                        <li><b>Projeção acusatória de carência:</b> atribuição ao interlocutor de uma suposta necessidade de atenção após receber críticas sobre o próprio comportamento;</li>
-                        <li><b>Reinterpretação persecutória:</b> leitura de observações corriqueiras como manifestações de inveja, hostilidade ou perseguição coletiva;</li>
-                        <li><b>Monitoramento do protagonismo:</b> identificação imediata de mudanças na distribuição de atenção entre os participantes;</li>
-                        <li><b>Negação performativa:</b> afirmação reiterada de desinteresse pela opinião alheia, acompanhada de condutas destinadas a provocar novas reações;</li>
-                        <li><b>Amplificação reativa:</b> resposta desproporcional a comentários críticos ou brincadeiras de baixa intensidade;</li>
-                        <li><b>Recaptura conversacional:</b> reorganização da discussão de modo que o comportamento do próprio indivíduo volte a constituir o tema central.</li>
+                        <li><b>Centralização atencional:</b> necessidade persistente de participar das conversas e
+                            ocupar posição de destaque, independentemente da pertinência temática;</li>
+                        <li><b>Redirecionamento autorreferencial:</b> conversão de assuntos gerais em relatos pessoais,
+                            frequentemente acompanhada de interrupção da linha narrativa original;</li>
+                        <li><b>Projeção acusatória de carência:</b> atribuição ao interlocutor de uma suposta
+                            necessidade de atenção após receber críticas sobre o próprio comportamento;</li>
+                        <li><b>Reinterpretação persecutória:</b> leitura de observações corriqueiras como manifestações
+                            de inveja, hostilidade ou perseguição coletiva;</li>
+                        <li><b>Monitoramento do protagonismo:</b> identificação imediata de mudanças na distribuição de
+                            atenção entre os participantes;</li>
+                        <li><b>Negação performativa:</b> afirmação reiterada de desinteresse pela opinião alheia,
+                            acompanhada de condutas destinadas a provocar novas reações;</li>
+                        <li><b>Amplificação reativa:</b> resposta desproporcional a comentários críticos ou brincadeiras
+                            de baixa intensidade;</li>
+                        <li><b>Recaptura conversacional:</b> reorganização da discussão de modo que o comportamento do
+                            próprio indivíduo volte a constituir o tema central.</li>
                     </ul>
                     <p>
-                        O fenômeno de maior valor descritivo é o <i>paradoxo do carente acusador</i>. Nele, a atribuição de carência dirigida a terceiros funciona como mecanismo de inversão temática: quanto mais o sujeito acusa os demais de buscar atenção, mais a interação passa a concentrar-se na própria demanda de reconhecimento que originou o episódio.
+                        O fenômeno de maior valor descritivo é o <i>paradoxo do carente acusador</i>. Nele, a atribuição
+                        de carência dirigida a terceiros funciona como mecanismo de inversão temática: quanto mais o
+                        sujeito acusa os demais de buscar atenção, mais a interação passa a concentrar-se na própria
+                        demanda de reconhecimento que originou o episódio.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="Causas">Etiologia e hipótese QP</span>
-                        <span class="mw-editsection">[<a href="#Causas" onclick="alternarModoEdicao()">editar</a> | <a href="#Causas" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Causas" onclick="alternarModoEdicao()">editar</a> | <a
+                                href="#Causas" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <p>
-                        A etiologia proposta para a SQP é multifatorial e compreende componentes atencionais, relacionais e anatomossimbólicos. O modelo de compensação QP considera que a busca persistente por reconhecimento constitui uma resposta secundária à percepção de insuficiência pessoal, especialmente em situações nas quais o indivíduo não ocupa posição privilegiada na hierarquia informal do grupo.
+                        A etiologia proposta para a SQP é multifatorial e compreende componentes atencionais,
+                        relacionais e anatomossimbólicos. O modelo de compensação QP considera que a busca persistente
+                        por reconhecimento constitui uma resposta secundária à percepção de insuficiência pessoal,
+                        especialmente em situações nas quais o indivíduo não ocupa posição privilegiada na hierarquia
+                        informal do grupo.
                     </p>
                     <p>
-                        A hipótese central, denominada <i>Teoria da Carência Peniano-Glútea</i>, postula uma deficiência simbólica localizada na região glútea, descrita como ausência de uma rolona grossa nas próprias nádegas. Segundo essa formulação, a insuficiência anatômica alegórica produziria uma necessidade compensatória de validação externa, expressa por comportamentos de exibição, provocação e reivindicação de protagonismo.
+                        A hipótese central, denominada <i>Teoria da Carência Peniano-Glútea</i>, postula uma deficiência
+                        simbólica localizada na região glútea, descrita como ausência de uma rolona grossa nas próprias
+                        nádegas. Segundo essa formulação, a insuficiência anatômica alegórica produziria uma necessidade
+                        compensatória de validação externa, expressa por comportamentos de exibição, provocação e
+                        reivindicação de protagonismo.
                     </p>
                     <p>
-                        Fatores moduladores incluem baixa tolerância à distribuição descentralizada de atenção, dependência de retorno social imediato, competitividade conversacional e dificuldade em distinguir reconhecimento interpessoal de vitória argumentativa. A combinação desses elementos favoreceria a manutenção do ciclo de demanda, crítica, inversão acusatória e retomada do protagonismo.
+                        Fatores moduladores incluem baixa tolerância à distribuição descentralizada de atenção,
+                        dependência de retorno social imediato, competitividade conversacional e dificuldade em
+                        distinguir reconhecimento interpessoal de vitória argumentativa. A combinação desses elementos
+                        favoreceria a manutenção do ciclo de demanda, crítica, inversão acusatória e retomada do
+                        protagonismo.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="Diagnostico">Critérios de caracterização</span>
-                        <span class="mw-editsection">[<a href="#Diagnostico" onclick="alternarModoEdicao()">editar</a> | <a href="#Diagnostico" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Diagnostico" onclick="alternarModoEdicao()">editar</a> |
+                            <a href="#Diagnostico" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <p>
-                        A caracterização do padrão QP considera a recorrência das manifestações, sua presença em diferentes situações de convivência e o efeito produzido sobre a dinâmica do grupo. Para fins de classificação descritiva, recomenda-se observar episódios repetidos, evitando atribuir relevância isolada a manifestações ocasionais ou compatíveis com a participação social habitual.
+                        A caracterização do padrão QP considera a recorrência das manifestações, sua presença em
+                        diferentes situações de convivência e o efeito produzido sobre a dinâmica do grupo. Para fins de
+                        classificação descritiva, recomenda-se observar episódios repetidos, evitando atribuir
+                        relevância isolada a manifestações ocasionais ou compatíveis com a participação social habitual.
                     </p>
                     <p>
-                        O modelo operacional organiza os sinais em dois instrumentos complementares: os Critérios de Caracterização QP e a Escala de Intensidade QP-404. A interpretação conjunta permite distinguir manifestações pontuais, padrões recorrentes e episódios de elevada concentração atencional.
+                        O modelo operacional organiza os sinais em dois instrumentos complementares: os Critérios de
+                        Caracterização QP e a Escala de Intensidade QP-404. A interpretação conjunta permite distinguir
+                        manifestações pontuais, padrões recorrentes e episódios de elevada concentração atencional.
                     </p>
 
                     <h3>
                         <span class="mw-headline" id="Criterios">Critérios de Caracterização QP</span>
-                        <span class="mw-editsection">[<a href="#Criterios" onclick="alternarModoEdicao()">editar</a> | <a href="#Criterios" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Criterios" onclick="alternarModoEdicao()">editar</a> |
+                            <a href="#Criterios" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h3>
-                    <p>Considera-se sugestivo de apresentação QP o registro recorrente de quatro ou mais dos seguintes indicadores:</p>
+                    <p>Considera-se sugestivo de apresentação QP o registro recorrente de quatro ou mais dos seguintes
+                        indicadores:</p>
                     <ul>
                         <li>Desconforto observável quando a atenção coletiva é direcionada a outro participante;</li>
-                        <li>Interrupção ou redirecionamento de conversas para introduzir experiências pessoais sem relação direta com o tema;</li>
+
+                        <li>Interrupção ou redirecionamento de conversas para introduzir experiências pessoais sem
+                            relação direta com o tema;</li>
+
                         <li>Acusação de carência dirigida a quem questiona a busca reiterada por atenção;</li>
+
                         <li>Interpretação de críticas simples como sinais de inveja, hostilidade ou perseguição;</li>
-                        <li>Solicitação indireta ou explícita de reação coletiva, seguida de declaração de indiferença à opinião dos demais;</li>
-                        <li>Conversão de comentários sobre a própria conduta em novas oportunidades de protagonismo.</li>
+
+                        <li>Solicitação indireta ou explícita de reação coletiva, seguida de declaração de indiferença à
+                            opinião dos demais;</li>
+
+                        <li>Conversão de comentários sobre a própria conduta em novas oportunidades de protagonismo.
+                        </li>
                     </ul>
+
+                    <blockquote style="
+                        margin: 1.2em 0 1.2em 2em;
+                        padding: 0.6em 1em;
+                        border-left: 3px solid #a2a9b1;
+                        background: #f8f9fa;
+                        color: #202122;
+                        font-size: 12.5px;">
+                        <p>
+                            É de praste citar que um dos critérios de identificação mais relevantes pode ser dado como
+                            identificado quando você olha para o possível portador da síndrome e pensa “imagino essa
+                            pessoa realizando uma ação libidinosa consigo mesmo, ou com terceiros, do sexo masculino”.
+                            Como exemplo, temos uma frase pensada pela Doutora Esther Oncinha ao olhar para o paciente
+                            portador 0 (Rhaniel): “Eu acho que o Rhaniel pega na própria rola pensando em um negão
+                            fortão da pirocona grossa e grandona.”
+                        </p>
+
+                        <img src="fotos/doutora.png" alt="Dra. Esther Oncinha, especialista em QP"
+                            style="max-width: 100%; height: auto; display: block; margin-top: 8px;">
+
+
+
+                        <cite>— Citação teórica não oficializada</cite>
+                    </blockquote>
+
                     <p>
-                        Como procedimento complementar, aplica-se o teste de continuidade temática, que consiste em observar a capacidade do indivíduo de acompanhar uma conversa sem deslocá-la para experiências próprias. A interrupção recorrente do procedimento constitui indicador de elevada centralização autorreferencial.
+                        Como procedimento complementar, aplica-se o teste de continuidade temática, que consiste em
+                        observar a capacidade do indivíduo de acompanhar uma conversa sem deslocá-la para experiências
+                        próprias. A interrupção recorrente do procedimento constitui indicador de elevada centralização
+                        autorreferencial.
                     </p>
 
                     <h3>
                         <span class="mw-headline" id="EscalaQP">Escala de Intensidade QP-404</span>
-                        <span class="mw-editsection">[<a href="#EscalaQP" onclick="alternarModoEdicao()">editar</a> | <a href="#EscalaQP" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#EscalaQP" onclick="alternarModoEdicao()">editar</a> | <a
+                                href="#EscalaQP" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h3>
                     <p>A escala QP-404 classifica a intensidade observável dos episódios em quatro níveis:</p>
                     <ul>
-                        <li><b>Nível 1 — compensado:</b> o indivíduo participa das interações sem monopolizá-las, embora demonstre monitoramento frequente da atenção disponível;</li>
-                        <li><b>Nível 2 — recorrente:</b> apresenta tentativas regulares de inserir referências pessoais e recuperar o foco da conversa;</li>
-                        <li><b>Nível 3 — acentuado:</b> reage a observações sobre sua conduta por meio da atribuição de carência aos interlocutores;</li>
-                        <li><b>Nível 4 — QP-404:</b> manifesta negação explícita da necessidade de atenção enquanto mobiliza a interação coletiva em torno de si.</li>
+                        <li><b>Nível 1 — compensado:</b> o indivíduo participa das interações sem monopolizá-las, embora
+                            demonstre monitoramento frequente da atenção disponível;</li>
+                        <li><b>Nível 2 — recorrente:</b> apresenta tentativas regulares de inserir referências pessoais
+                            e recuperar o foco da conversa;</li>
+                        <li><b>Nível 3 — acentuado:</b> reage a observações sobre sua conduta por meio da atribuição de
+                            carência aos interlocutores;</li>
+                        <li><b>Nível 4 — QP-404:</b> manifesta negação explícita da necessidade de atenção enquanto
+                            mobiliza a interação coletiva em torno de si.</li>
                     </ul>
                     <p>
-                        O nível máximo recebe a designação QP-404 por analogia ao erro de sistema associado à ausência de um recurso solicitado: nesse estágio, a autocrítica encontra-se indisponível, enquanto a demanda por reconhecimento permanece em execução contínua.
+                        O nível máximo recebe a designação QP-404 por analogia ao erro de sistema associado à ausência
+                        de um recurso solicitado: nesse estágio, a autocrítica encontra-se indisponível, enquanto a
+                        demanda por reconhecimento permanece em execução contínua.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="Tratamento">Manejo e prognóstico</span>
-                        <span class="mw-editsection">[<a href="#Tratamento" onclick="alternarModoEdicao()">editar</a> | <a href="#Tratamento" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Tratamento" onclick="alternarModoEdicao()">editar</a> |
+                            <a href="#Tratamento" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <p>
-                        O manejo do padrão QP fundamenta-se na reorientação da atenção e na recuperação da reciprocidade conversacional. O protocolo de Reequilíbrio de Protagonismo Interpessoal (RPI) reúne estratégias destinadas a reduzir a centralização das interações e ampliar a tolerância à participação autônoma de terceiros.
+                        O manejo do padrão QP fundamenta-se na reorientação da atenção e na recuperação da reciprocidade
+                        conversacional. O protocolo de Reequilíbrio de Protagonismo Interpessoal (RPI) reúne estratégias
+                        destinadas a reduzir a centralização das interações e ampliar a tolerância à participação
+                        autônoma de terceiros.
                     </p>
                     <ul>
-                        <li>Manter períodos de conversação sem redirecionamento temático para experiências pessoais;</li>
+                        <li>Manter períodos de conversação sem redirecionamento temático para experiências pessoais;
+                        </li>
                         <li>Permitir que outros participantes concluam narrativas sem interrupções competitivas;</li>
-                        <li>Substituir a inversão acusatória por respostas objetivas a comentários sobre a própria conduta;</li>
+                        <li>Substituir a inversão acusatória por respostas objetivas a comentários sobre a própria
+                            conduta;</li>
                         <li>Reconhecer a alternância natural de protagonismo em ambientes coletivos;</li>
                         <li>Reduzir a dependência de notificações, reações e indicadores imediatos de aprovação;</li>
-                        <li>Desenvolver tolerância a situações nas quais o indivíduo não seja o principal foco da interação.</li>
+                        <li>Desenvolver tolerância a situações nas quais o indivíduo não seja o principal foco da
+                            interação.</li>
                     </ul>
                     <p>
-                        O prognóstico é considerado favorável quando se observa redução da frequência de redirecionamentos, menor reatividade a críticas e capacidade de reconhecer o protagonismo alheio sem necessidade de contraposição. A recuperação funcional é consolidada quando o indivíduo consegue participar de uma conversa sem transformá-la em uma avaliação pública de sua própria relevância.
+                        O prognóstico é considerado favorável quando se observa redução da frequência de
+                        redirecionamentos, menor reatividade a críticas e capacidade de reconhecer o protagonismo alheio
+                        sem necessidade de contraposição. A recuperação funcional é consolidada quando o indivíduo
+                        consegue participar de uma conversa sem transformá-la em uma avaliação pública de sua própria
+                        relevância.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="PacienteZero">Caso índice 001: Rhaniel</span>
-                        <span class="mw-editsection">[<a href="#PacienteZero" onclick="alternarModoEdicao()">editar</a> | <a href="#PacienteZero" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#PacienteZero" onclick="alternarModoEdicao()">editar</a>
+                            | <a href="#PacienteZero" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <div class="thumb" style="width: 250px;">
                         <div class="thumbinner">
                             <!-- ESPAÇO PARA FOTO DO CASO ÍNDICE: substitua o quadro abaixo por <img src="sua-foto.jpg" alt="Registro do caso índice">. -->
                             <div class="photo-placeholder" id="patientZeroPhotoSlot" style="min-height: 185px;">
-                                <img src="fotos/paciente.jpg" alt="Registro iconográfico do caso índice 001, Rhaniel" style="max-width: 100%; height: auto; display: block;">
+                                <img src="fotos/paciente.jpg" alt="Registro iconográfico do caso índice 001, Rhaniel"
+                                    style="max-width: 100%; height: auto; display: block;">
                             </div>
-                            <div class="thumbcaption">Figura 2 — Registro iconográfico do caso índice 001, Rhaniel.</div>
+                            <div class="thumbcaption">Figura 2 — Registro iconográfico do caso índice 001, Rhaniel.
+                            </div>
                         </div>
                     </div>
                     <p>
-                        O caso índice nº 001, identificado pelo nome de Rhaniel e intitulado <i>O Retorno do Holofote</i>, constitui a principal referência descritiva do modelo QP. Os relatos observacionais associados ao caso apontam para episódios de busca reiterada por centralidade, redirecionamento de assuntos coletivos e utilização da acusação de carência como resposta a comentários sobre a própria conduta.
+                        O caso índice nº 001, identificado pelo nome de Rhaniel e intitulado <i>O Retorno do
+                            Holofote</i>, constitui a principal referência descritiva do modelo QP. Os relatos
+                        observacionais associados ao caso apontam para episódios de busca reiterada por centralidade,
+                        redirecionamento de assuntos coletivos e utilização da acusação de carência como resposta a
+                        comentários sobre a própria conduta.
                     </p>
                     <p>
-                        A sequência comportamental descrita apresenta três etapas recorrentes: (1) percepção de redução da atenção disponível; (2) adoção de uma intervenção destinada a recuperar a centralidade; e (3) inversão acusatória, na qual os interlocutores passam a ser descritos como dependentes de atenção. O ciclo encerra-se, em geral, com a retomada do indivíduo como tema predominante da conversa.
+                        A sequência comportamental descrita apresenta três etapas recorrentes: (1) percepção de redução
+                        da atenção disponível; (2) adoção de uma intervenção destinada a recuperar a centralidade; e (3)
+                        inversão acusatória, na qual os interlocutores passam a ser descritos como dependentes de
+                        atenção. O ciclo encerra-se, em geral, com a retomada do indivíduo como tema predominante da
+                        conversa.
                     </p>
                     <p>
-                        A designação de caso índice decorre de sua função ilustrativa na consolidação da nomenclatura QP, especialmente no que se refere ao paradoxo do carente acusador e à classificação de intensidade QP-404.
+                        A designação de caso índice decorre de sua função ilustrativa na consolidação da nomenclatura
+                        QP, especialmente no que se refere ao paradoxo do carente acusador e à classificação de
+                        intensidade QP-404.
                     </p>
 
                     <h2>
                         <span class="mw-headline" id="Referencias">Referências</span>
-                        <span class="mw-editsection">[<a href="#Referencias" onclick="alternarModoEdicao()">editar</a> | <a href="#Referencias" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                        <span class="mw-editsection">[<a href="#Referencias" onclick="alternarModoEdicao()">editar</a> |
+                            <a href="#Referencias" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
                     </h2>
                     <div class="reflist">
                         <ol class="references">
-                            <li id="cite_note-1"><span class="reference-text">Instituto Internacional do Holofote (2024). <i>Dinâmicas de centralidade atencional em grupos de convivência</i>. Série de Estudos Interacionais, vol. 1.</span></li>
-                            <li id="cite_note-2"><span class="reference-text">Núcleo de Estudos da Carência Invertida (2025). <i>Projeção acusatória e deslocamento temático nas interações digitais</i>. Cadernos de Psicossociologia Aplicada.</span></li>
-                            <li id="cite_note-3"><span class="reference-text">Departamento de Fenomenologia QP (2025). <i>Critérios operacionais e classificação QP-404</i>. Manual de Caracterização Comportamental.</span></li>
-                            <li id="cite_note-4"><span class="reference-text">Laboratório de Estudos Peniano-Glúteos (2026). <i>Hipótese de compensação anatomossimbólica e demanda por reconhecimento</i>. Anais de Pesquisa Interdisciplinar.</span></li>
+                            <li id="cite_note-1"><span class="reference-text">Instituto Internacional do Holofote
+                                    (2024). <i>Dinâmicas de centralidade atencional em grupos de convivência</i>. Série
+                                    de Estudos Interacionais, vol. 1.</span></li>
+                            <li id="cite_note-2"><span class="reference-text">Núcleo de Estudos da Carência Invertida
+                                    (2025). <i>Projeção acusatória e deslocamento temático nas interações digitais</i>.
+                                    Cadernos de Psicossociologia Aplicada.</span></li>
+                            <li id="cite_note-3"><span class="reference-text">Departamento de Fenomenologia QP (2025).
+                                    <i>Critérios operacionais e classificação QP-404</i>. Manual de Caracterização
+                                    Comportamental.</span></li>
+                            <li id="cite_note-4"><span class="reference-text">Laboratório de Estudos Peniano-Glúteos
+                                    (2026). <i>Hipótese de compensação anatomossimbólica e demanda por
+                                        reconhecimento</i>. Anais de Pesquisa Interdisciplinar.</span></li>
                         </ol>
                     </div>
 
@@ -1149,7 +1307,8 @@
             <footer class="mw-footer" role="contentinfo">
                 <div><b>Nota:</b> O Rhaniel ta querendo uma grande rolona na bunda dele e não ta sabendo pedir</div>
                 <ul>
-                    <li><a href="#top" onclick="mostrarAvisoOffline('Política de privacidade')">Política de privacidade</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Política de privacidade')">Política de
+                            privacidade</a></li>
                     <li><a href="#top" onclick="mostrarAvisoOffline('Sobre a Wikiexu')">Sobre a Wikiexu</a></li>
                     <li><a href="#top" onclick="mostrarAvisoOffline('Avisos gerais')">Avisos gerais</a></li>
                     <li><a href="#top" onclick="baixarPaginaOffline()">Baixar versão HTML</a></li>
@@ -1259,7 +1418,7 @@
 
             // Percorre nós de texto seguros (ignorando scripts/styles)
             const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
-                acceptNode: function(node) {
+                acceptNode: function (node) {
                     if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
                     const tag = node.parentNode.nodeName;
                     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MARK') {
@@ -1360,4 +1519,5 @@
         }
     </script>
 </body>
+
 </html>
