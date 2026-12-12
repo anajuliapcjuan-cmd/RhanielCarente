@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Síndrome de QP – Wikiexu, enciclopédia colaborativa</title>
+    <style>
+        /* ==========================================================================
+           ESTILOS CLÁSSICOS DA WIKIPÉDIA (SKIN VECTOR LEGACY)
+           ========================================================================== */
+        :root {
+            --bg-page: #f6f6f6;
+            --bg-content: #ffffff;
+            --border-blue: #a7d7f9;
+            --border-gray: #a2a9b1;
+            --border-light: #eaecf0;
+            --text-primary: #202122;
+            --text-muted: #54595d;
+            --link-blue: #0645ad;
+            --link-visited: #0b0080;
+            --link-hover: #0645ad;
+            --toc-bg: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--link-blue);
+            text-decoration: none;
+            background: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           BARRA DE FERRAMENTAS OFFLINE (DISCRETA NO TOPO)
+           ========================================================================== */
+        .offline-banner {
+            background: #eef6fc;
+            border-bottom: 1px solid #c8e1f5;
+            padding: 6px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #202122;
+        }
+
+        .offline-banner-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .offline-badge {
+            background-color: #3366cc;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .offline-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-wiki {
+            background-color: #f8f9fa;
+            color: #202122;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .btn-wiki:hover {
+            background-color: #ffffff;
+            border-color: #72777d;
+        }
+
+        .btn-wiki-primary {
+            background-color: #3366cc;
+            color: #ffffff;
+            border-color: #3366cc;
+        }
+
+        .btn-wiki-primary:hover {
+            background-color: #447ff5;
+            border-color: #447ff5;
+        }
+
+        /* ==========================================================================
+           ESTRUTURA PRINCIPAL (SIDEBAR + ÁREA DO ARTIGO)
+           ========================================================================== */
+        .mw-page-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Barra Lateral Esquerda (Portal / Navegação) */
+        .mw-sidebar {
+            width: 176px;
+            flex-shrink: 0;
+            padding: 0 12px 24px 16px;
+            background-color: var(--bg-page);
+            font-size: 12px;
+            user-select: none;
+        }
+
+        .mw-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 14px 0 16px 0;
+            text-decoration: none !important;
+            color: var(--text-primary);
+        }
+
+        .mw-logo-globe {
+            width: 96px;
+            height: 96px;
+            margin-bottom: 6px;
+        }
+
+        .mw-logo-wordmark {
+            font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+            font-size: 20px;
+            letter-spacing: 1.5px;
+            font-weight: normal;
+            line-height: 1.1;
+            color: #000;
+        }
+
+        .mw-logo-tagline {
+            font-size: 11px;
+            color: #202122;
+            margin-top: 2px;
+        }
+
+        .portal {
+            margin-bottom: 14px;
+        }
+
+        .portal h3 {
+            font-size: 12px;
+            font-weight: normal;
+            color: var(--text-muted);
+            margin: 8px 0 4px 0;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #d8d8d8;
+        }
+
+        .portal ul {
+            list-style: none;
+            margin: 0;
+            padding: 0 0 0 6px;
+        }
+
+        .portal li {
+            margin: 3px 0;
+            line-height: 1.35;
+        }
+
+        .portal li a {
+            color: var(--link-blue);
+        }
+
+        /* Coluna Direita (Cabeçalho + Conteúdo) */
+        .mw-main-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cabeçalho Superior (User links + Abas + Pesquisa) */
+        .mw-head {
+            background-image: linear-gradient(to bottom, #ffffff 50%, #f6f6f6 100%);
+            padding-top: 8px;
+            position: relative;
+        }
+
+        .mw-personal-tools {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 0 16px 14px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .mw-personal-tools span.anon-user {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+        }
+
+        .mw-tabs-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-right: 16px;
+        }
+
+        .mw-tabs-group {
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .vector-tabs {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 32px;
+        }
+
+        .vector-tabs li {
+            display: flex;
+            align-items: center;
+            border-left: 1px solid var(--border-blue);
+            border-top: 1px solid transparent;
+            background-image: linear-gradient(to bottom, rgba(167, 215, 249, 0) 0%, rgba(167, 215, 249, 0.35) 100%);
+            margin-bottom: -1px;
+        }
+
+        .vector-tabs li:last-child {
+            border-right: 1px solid var(--border-blue);
+        }
+
+        .vector-tabs li.selected {
+            background: #ffffff;
+            border-top: 1px solid var(--border-blue);
+            border-bottom: 1px solid #ffffff;
+            z-index: 2;
+        }
+
+        .vector-tabs li a {
+            padding: 6px 10px;
+            font-size: 13px;
+            color: var(--link-blue);
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .vector-tabs li.selected a {
+            color: var(--text-primary);
+            font-weight: normal;
+        }
+
+        /* Caixa de Pesquisa */
+        .mw-search-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .mw-search-input-wrap {
+            display: flex;
+            border: 1px solid var(--border-gray);
+            border-radius: 2px;
+            background: #fff;
+            overflow: hidden;
+            height: 28px;
+        }
+
+        .mw-search-input-wrap:focus-within {
+            border-color: #3366cc;
+            box-shadow: inset 0 0 0 1px #3366cc;
+        }
+
+        .mw-search-input {
+            border: none;
+            outline: none;
+            padding: 3px 8px;
+            font-size: 13px;
+            width: 220px;
+            color: var(--text-primary);
+        }
+
+        .mw-search-btn {
+            border: none;
+            background: transparent;
+            padding: 0 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #54595d;
+        }
+
+        .mw-search-btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        .search-status-pill {
+            font-size: 11px;
+            background: #fef6e7;
+            border: 1px solid #fc3;
+            color: #202122;
+            padding: 2px 7px;
+            border-radius: 2px;
+            margin-right: 8px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-status-pill button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #54595d;
+            padding: 0 2px;
+        }
+
+        mark.wiki-highlight {
+            background-color: #ffeb3b;
+            color: #000;
+            padding: 0 1px;
+            border-radius: 2px;
+        }
+
+        /* Área Principal do Artigo */
+        .mw-body {
+            background-color: var(--bg-content);
+            border: 1px solid var(--border-blue);
+            border-right: none;
+            padding: 20px 28px 32px 28px;
+            flex: 1;
+        }
+
+        /* Título Principal */
+        .firstHeading {
+            font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+            font-size: 28.8px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 0 0 2px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-gray);
+            color: #000000;
+        }
+
+        .siteSub {
+            font-size: 12.8px;
+            color: var(--text-muted);
+            margin: 4px 0 16px 0;
+        }
+
+        /* Tipografia do Conteúdo */
+        .mw-parser-output p {
+            margin: 0.5em 0 0.85em 0;
+            line-height: 1.6;
+        }
+
+        .mw-parser-output h2 {
+            font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+            font-size: 21px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 1.2em 0 0.4em 0;
+            padding-bottom: 2px;
+            border-bottom: 1px solid var(--border-gray);
+            color: #000000;
+            overflow: hidden;
+        }
+
+        .mw-parser-output h3 {
+            font-family: sans-serif;
+            font-size: 16.8px;
+            font-weight: bold;
+            line-height: 1.4;
+            margin: 1em 0 0.3em 0;
+            color: #000000;
+        }
+
+        .mw-editsection {
+            font-family: sans-serif;
+            font-size: 12px;
+            font-weight: normal;
+            margin-left: 10px;
+            color: var(--text-muted);
+        }
+
+        .mw-parser-output ul {
+            margin: 0.4em 0 0.8em 1.6em;
+            padding: 0;
+            list-style-type: disc;
+        }
+
+        .mw-parser-output li {
+            margin-bottom: 0.25em;
+        }
+
+        sup.reference {
+            font-size: 11px;
+            line-height: 1;
+        }
+
+        /* ==========================================================================
+           INFOBOX (CAIXA DE INFORMAÇÕES À DIREITA)
+           ========================================================================== */
+        .infobox {
+            float: right;
+            clear: right;
+            width: 280px;
+            margin: 0 0 16px 20px;
+            padding: 4px;
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-gray);
+            font-size: 12.5px;
+            line-height: 1.45;
+            border-collapse: separate;
+            border-spacing: 2px;
+        }
+
+        .infobox-title {
+            background-color: #b0c4de;
+            color: #000000;
+            font-size: 14.5px;
+            font-weight: bold;
+            text-align: center;
+            padding: 6px 8px;
+        }
+
+        .infobox-image-cell {
+            text-align: center;
+            padding: 8px 6px 4px 6px;
+            background-color: #ffffff;
+            border: 1px solid #eaecf0;
+        }
+
+        .infobox-caption {
+            font-size: 11.5px;
+            color: #202122;
+            padding-top: 6px;
+            line-height: 1.35;
+        }
+
+        .infobox-subheader {
+            background-color: #d8e2ef;
+            color: #000000;
+            font-weight: bold;
+            text-align: center;
+            padding: 4px 6px;
+        }
+
+        .infobox th {
+            text-align: left;
+            vertical-align: top;
+            padding: 4px 6px;
+            font-weight: bold;
+            width: 38%;
+            color: #202122;
+        }
+
+        .infobox td {
+            text-align: left;
+            vertical-align: top;
+            padding: 4px 6px;
+        }
+
+        .infobox-medical-disclaimer {
+            background-color: #fef6e7;
+            border-top: 1px solid #eaecf0;
+            padding: 6px 8px;
+            font-size: 11.5px;
+            text-align: center;
+            color: #202122;
+        }
+
+        /* ==========================================================================
+           ÍNDICE (TABLE OF CONTENTS - TOC)
+           ========================================================================== */
+        .toc {
+            display: table;
+            background-color: var(--toc-bg);
+            border: 1px solid var(--border-gray);
+            padding: 8px 14px;
+            margin: 14px 0 18px 0;
+            font-size: 13px;
+            min-width: 220px;
+        }
+
+        .toctitle {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .toctogglespan {
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .toctogglelabel {
+            color: var(--link-blue);
+            cursor: pointer;
+        }
+
+        .toctogglelabel:hover {
+            text-decoration: underline;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toc ul ul {
+            margin-left: 18px;
+        }
+
+        .toc li {
+            margin: 3px 0;
+            line-height: 1.4;
+        }
+
+        .tocnumber {
+            color: var(--text-primary);
+            margin-right: 4px;
+        }
+
+        /* ==========================================================================
+           IMAGEM FLUTUANTE INTERNA (THUMBNAIL)
+           ========================================================================== */
+        .thumb {
+            float: right;
+            clear: right;
+            margin: 4px 0 14px 18px;
+            background-color: #f8f9fa;
+            border: 1px solid #c8ccd1;
+            padding: 4px;
+            width: 220px;
+            font-size: 12px;
+        }
+
+        .thumbinner {
+            text-align: center;
+        }
+
+        .thumbcaption {
+            text-align: left;
+            padding: 5px 4px 2px 4px;
+            font-size: 11.8px;
+            line-height: 1.35;
+            color: #202122;
+        }
+
+        /* ==========================================================================
+           REFERÊNCIAS E RODAPÉ
+           ========================================================================== */
+        .reflist {
+            font-size: 12.6px;
+            line-height: 1.5;
+        }
+
+        .reflist ol {
+            margin: 0.4em 0 1em 2.2em;
+            padding: 0;
+        }
+
+        .reflist li {
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+
+        .reflist li:target {
+            background-color: #def;
+        }
+
+        .catlinks {
+            border: 1px solid var(--border-gray);
+            background-color: #f8f9fa;
+            padding: 6px 10px;
+            margin-top: 24px;
+            font-size: 12.5px;
+            clear: both;
+        }
+
+        .mw-footer {
+            padding: 16px 28px 24px 28px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .mw-footer ul {
+            list-style: none;
+            margin: 8px 0 0 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Toast de notificação discreta (sem alert) */
+        .wiki-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #202122;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 3px;
+            font-size: 13px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .wiki-toast.show {
+            opacity: 1;
+        }
+
+        /* Menu mobile */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+            padding: 4px 8px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVIDADE
+           ========================================================================== */
+        /* Espaços reservados para fotografias. */
+        .photo-placeholder {
+            min-height: 150px;
+            padding: 14px;
+            border: 2px dashed #a2a9b1;
+            background: repeating-linear-gradient(135deg, #f8f9fa, #f8f9fa 12px, #f0f2f4 12px, #f0f2f4 24px);
+            color: #54595d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .photo-placeholder strong {
+            color: #202122;
+            font-size: 13px;
+        }
+
+        .photo-placeholder .photo-icon {
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .case-note {
+            border-left: 3px solid #72777d;
+            padding: 8px 12px;
+            margin: 12px 0;
+            background: #f8f9fa;
+            font-size: 12.5px;
+        }
+
+        @media (max-width: 820px) {
+            .mw-sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                z-index: 1000;
+                background-color: #f6f6f6;
+                border-right: 1px solid #a7d7f9;
+                box-shadow: 2px 0 12px rgba(0,0,0,0.18);
+                overflow-y: auto;
+            }
+
+            .mw-sidebar.open {
+                display: block;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .mw-body {
+                padding: 16px;
+                border-left: none;
+            }
+
+            .infobox, .thumb {
+                float: none;
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto 16px auto;
+            }
+
+            .mw-search-input {
+                width: 150px;
+            }
+        }
+
+        @media print {
+            .offline-banner, .mw-sidebar, .mw-head, .mw-editsection, .toctogglespan {
+                display: none !important;
+            }
+            .mw-body {
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra discreta para salvar/gerenciar o arquivo offline -->
+    
+        </div>
+    </div>
+
+    <div class="mw-page-container">
+        <!-- BARRA LATERAL ESQUERDA (PORTAL WIKIPÉDIA) -->
+        <aside class="mw-sidebar" id="mwSidebar" aria-label="Navegação principal">
+            <a href="#top" class="mw-logo" title="Visitar a página principal">
+                <!-- Globo estilizado SVG estilo enciclopédia -->
+                <img src="fotos/wikiexu-icone.svg"
+                        alt="Ícone da Wikiexu"
+                        class="mw-logo-globe"
+                />
+                <div class="mw-logo-wordmark">WIKIEXU</div>
+                <div class="mw-logo-tagline">A enciclopédia da resenha</div>
+            </a>
+
+            <nav class="portal">
+                <ul>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Página principal')">Página principal</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Conteúdo destacado')">Conteúdo destacado</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Eventos atuais')">Eventos atuais</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Esplanada')">Esplanada</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Página aleatória')">Página aleatória</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Portais')">Portais</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Informar um erro')">Informar um erro</a></li>
+                </ul>
+            </nav>
+
+            <nav class="portal">
+                <h3>Colaboração</h3>
+                <ul>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Boas-vindas')">Boas-vindas</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Ajuda')">Ajuda</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Página de testes')">Página de testes</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Portal comunitário')">Portal comunitário</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Mudanças recentes')">Mudanças recentes</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Manutenção')">Manutenção</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Criar página')">Criar página</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Páginas novas')">Páginas novas</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Contato')">Contato</a></li>
+                </ul>
+            </nav>
+
+            <nav class="portal">
+                <h3>Ferramentas</h3>
+                <ul>
+                    <li><a href="#Referencias">Páginas afluentes</a></li>
+                    <li><a href="#Referencias">Alterações relacionadas</a></li>
+                    <li><a href="#top" onclick="window.print()">Versão para impressão</a></li>
+                    <li><a href="#top" onclick="baixarPaginaOffline()">Salvar cópia offline (.html)</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Citar esta página')">Citar esta página</a></li>
+                </ul>
+            </nav>
+
+            <nav class="portal">
+                <h3>Noutros idiomas</h3>
+                <ul>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('English: QP Syndrome')">English</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Español: Síndrome de QP')">Español</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Français: Syndrome QP')">Français</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Deutsch: QP-Syndrom')">Deutsch</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Italiano: Sindrome QP')">Italiano</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- COLUNA PRINCIPAL (CABEÇALHO + ARTIGO + RODAPÉ) -->
+        <div class="mw-main-wrapper" id="top">
+            <!-- CABEÇALHO SUPERIOR -->
+            <header class="mw-head">
+                <div class="mw-personal-tools">
+                    <button type="button" class="mobile-menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+                    <span class="anon-user">
+                        <svg width="13" height="13" viewBox="0 0 20 20" fill="#72777d"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
+                        Consulta anônima
+                    </span>
+                    <a href="#top" onclick="mostrarAvisoOffline('Discussão')">Discussão</a>
+                    <a href="#top" onclick="mostrarAvisoOffline('Contribuições')">Contribuições</a>
+                    <a href="#top" onclick="mostrarAvisoOffline('Criar uma conta')">Criar uma conta</a>
+                    <a href="#top" onclick="mostrarAvisoOffline('Entrar')">Entrar</a>
+                </div>
+
+                <div class="mw-tabs-bar">
+                    <!-- Abas Esquerdas: Artigo / Discussão -->
+                    <div class="mw-tabs-group">
+                        <ul class="vector-tabs">
+                            <li class="selected"><a href="#top">Artigo</a></li>
+                            <li><a href="#top" onclick="mostrarAvisoOffline('Página de discussão do artigo')">Discussão</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Abas Direitas: Ler / Editar / Ver histórico + Pesquisa -->
+                    <div class="mw-tabs-group" style="gap: 12px; flex-wrap: wrap;">
+                        <ul class="vector-tabs">
+                            <li class="selected"><a href="#top">Ler</a></li>
+                            <li><a href="#top" onclick="alternarModoEdicao()" id="tabEditar">Editar</a></li>
+                            <li><a href="#Referencias" onclick="mostrarAvisoOffline('Última revisão offline preservada')">Ver histórico</a></li>
+                        </ul>
+
+                        <!-- Caixa de Pesquisa Funcional no Artigo -->
+                        <div class="mw-search-box">
+                            <div class="search-status-pill" id="searchStatusPill">
+                                <span id="searchCountText">0 encontrados</span>
+                                <button type="button" onclick="limparBusca()" title="Limpar destaques">✕</button>
+                            </div>
+                            <form class="mw-search-input-wrap" onsubmit="executarBusca(event)">
+                                <input type="search" id="wikiSearchInput" class="mw-search-input" placeholder="Pesquisar no artigo..." aria-label="Pesquisar na Wikiexu">
+                                <button type="submit" class="mw-search-btn" title="Pesquisar no texto">
+                                    <svg width="14" height="14" viewBox="0 0 20 20" fill="#54595d">
+                                        <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8z"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CORPO DO ARTIGO -->
+            <main class="mw-body" id="content">
+                <h1 id="firstHeading" class="firstHeading">Síndrome de QP</h1>
+                <div id="siteSub" class="siteSub">Origem: Wikiexu, a enciclopédia da resenha.</div>
+
+                <div id="mw-content-text" class="mw-parser-output">
+                    <table class="infobox" aria-label="Caixa de informações da Síndrome de QP">
+                        <tbody>
+                            <tr>
+                                <th colspan="2" class="infobox-title">Síndrome de QP (SQP)</th>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="infobox-image-cell">
+                                    <!-- ESPAÇO PARA FOTO: substitua o conteúdo do quadro por uma tag img. -->
+                                    <div class="photo-placeholder" id="infoboxPhotoSlot">
+                                        <img
+                                            src="fotos/exemplo.png"
+                                            alt="Registro visual da Síndrome de QP"
+                                            style="max-width: 100%; height: auto; display: block;"
+                                        />
+                                    </div>
+                                    <div class="infobox-caption">Registro visual associado à descrição fenotípica do caso índice.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Área</th>
+                                <td>psicossociologia recreativa, comportamento interpessoal e dinâmica de grupos</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2" class="infobox-subheader">Classificação descritiva</th>
+                            </tr>
+                            <tr>
+                                <th>Sigla</th>
+                                <td>SQP</td>
+                            </tr>
+                            <tr>
+                                <th>Etimologia</th>
+                                <td>QP — Quero Pica</td>
+                            </tr>
+                            <tr>
+                                <th>CID-10</th>
+                                <td>F60.4</td>
+                            </tr>
+                            <tr>
+                                <th>Manifestação central</th>
+                                <td>busca persistente por centralidade atencional</td>
+                            </tr>
+                            <tr>
+                                <th>Caso índice</th>
+                                <td>Rhaniel — registro nº 001</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>
+                        A <b>Síndrome de QP</b> (SQP), cuja sigla deriva da expressão popular <i>Quero Pica</i>, designa um padrão comportamental caracterizado pela necessidade recorrente de ocupar a posição central nas interações sociais. Sua apresentação inclui estratégias persistentes de atração de atenção, redirecionamento de conversas e inserção do próprio indivíduo em assuntos originalmente alheios à sua participação.
+                    </p>
+                    <p>
+                        O elemento distintivo do quadro é a chamada <i>inversão acusatória da carência</i>: diante de observações relativas à sua busca por protagonismo, o indivíduo atribui ao interlocutor a mesma necessidade de atenção que lhe foi apontada. Esse mecanismo desloca o foco da conduta inicial para a suposta carência do crítico, restabelecendo a centralidade do sujeito na interação.
+                    </p>
+                    <p>
+                        A formulação etiológica tradicional associa o fenômeno à hipótese de insuficiência peniano-glútea, descrita como ausência de piroca nas próprias nádegas. No modelo QP, essa condição anatômica simbólica atuaria como fator compensatório, convertendo a carência primária em demanda ampliada por validação social.
+                    </p>
+
+                    <div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading">
+                        <div class="toctitle">
+                            <span id="mw-toc-heading">Índice</span>
+                            <span class="toctogglespan">[<a role="button" tabindex="0" class="toctogglelabel" id="tocToggleBtn" onclick="toggleToc()">esconder</a>]</span>
+                        </div>
+                        <ul id="tocList">
+                            <li class="toclevel-1"><a href="#Prevalencia"><span class="tocnumber">1</span> <span class="toctext">Prevalência e distribuição situacional</span></a></li>
+                            <li class="toclevel-1"><a href="#Caracteristicas"><span class="tocnumber">2</span> <span class="toctext">Características e manifestações</span></a></li>
+                            <li class="toclevel-1"><a href="#Causas"><span class="tocnumber">3</span> <span class="toctext">Etiologia e hipótese QP</span></a></li>
+                            <li class="toclevel-1">
+                                <a href="#Diagnostico"><span class="tocnumber">4</span> <span class="toctext">Critérios de caracterização</span></a>
+                                <ul>
+                                    <li class="toclevel-2"><a href="#Criterios"><span class="tocnumber">4.1</span> <span class="toctext">Critérios operacionais</span></a></li>
+                                    <li class="toclevel-2"><a href="#EscalaQP"><span class="tocnumber">4.2</span> <span class="toctext">Escala QP-404</span></a></li>
+                                </ul>
+                            </li>
+                            <li class="toclevel-1"><a href="#Tratamento"><span class="tocnumber">5</span> <span class="toctext">Manejo e prognóstico</span></a></li>
+                            <li class="toclevel-1"><a href="#PacienteZero"><span class="tocnumber">6</span> <span class="toctext">Caso índice: Rhaniel</span></a></li>
+                            <li class="toclevel-1"><a href="#Referencias"><span class="tocnumber">7</span> <span class="toctext">Referências</span></a></li>
+                        </ul>
+                    </div>
+
+                    <h2>
+                        <span class="mw-headline" id="Prevalencia">Prevalência e distribuição situacional</span>
+                        <span class="mw-editsection">[<a href="#Prevalencia" onclick="alternarModoEdicao()">editar</a> | <a href="#Prevalencia" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+
+                    <div class="thumb">
+                        <div class="thumbinner">
+                            <svg width="210" height="110" viewBox="0 0 210 110" aria-label="Representação esquemática dos indicadores QP">
+                                <rect width="210" height="110" fill="#eef2f6"/>
+                                <rect x="20" y="23" width="32" height="72" fill="#6c8ebf"/>
+                                <text x="36" y="17" font-size="10" text-anchor="middle" fill="#202122">100%</text>
+                                <text x="36" y="105" font-size="9" text-anchor="middle" fill="#54595d">Demanda de pica</text>
+                                <rect x="115" y="70" width="32" height="25" fill="#3366cc"/>
+                                <text x="131" y="64" font-size="10" text-anchor="middle" fill="#202122">11</text>
+                                <text x="131" y="105" font-size="9" text-anchor="middle" fill="#54595d">Picas disponivéis</text>
+                            </svg>
+                            <div class="thumbcaption">Figura 1 — Relação esquemática entre demanda por picas e disponibilidade de picas no grupo.</div>
+                        </div>
+                    </div>
+
+                    <p>
+                        A ocorrência da SQP apresenta distribuição predominantemente situacional, com maior expressão em ambientes de interação contínua, sobretudo grupos de mensagens, círculos de convivência e espaços nos quais a atenção coletiva é distribuída de maneira variável. A intensidade dos episódios tende a acompanhar a disponibilidade de protagonismo oferecida ao indivíduo.
+                    </p>
+                    <p>
+                        Observa-se maior frequência de manifestações quando outro participante recebe elogios, conduz uma narrativa de interesse coletivo ou assume temporariamente a posição de referência do grupo. Nesses contextos, a resposta QP pode surgir como intervenção espontânea, comentário de contraponto ou tentativa de reorientação temática.
+                    </p>
+                    <p>
+                        O curso é descrito como episódico e recorrente. Entre os períodos de maior atividade, o comportamento pode permanecer latente, reaparecendo diante de estímulos competitivos, como reconhecimento dirigido a terceiros ou conversas prolongadas sem participação do indivíduo.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="Caracteristicas">Características e manifestações</span>
+                        <span class="mw-editsection">[<a href="#Caracteristicas" onclick="alternarModoEdicao()">editar</a> | <a href="#Caracteristicas" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <p>
+                        A apresentação comportamental caracteriza-se por elevada sensibilidade à distribuição de atenção e tendência à reorganização das interações em torno do próprio sujeito. Em situações coletivas, o indivíduo pode recorrer a intervenções sucessivas, relatos autorreferenciais ou comentários provocativos para recuperar a posição de destaque.
+                    </p>
+                    <p>
+                        As manifestações mais frequentemente descritas no modelo fenomenológico da SQP incluem:
+                    </p>
+                    <ul>
+                        <li><b>Centralização atencional:</b> necessidade persistente de participar das conversas e ocupar posição de destaque, independentemente da pertinência temática;</li>
+                        <li><b>Redirecionamento autorreferencial:</b> conversão de assuntos gerais em relatos pessoais, frequentemente acompanhada de interrupção da linha narrativa original;</li>
+                        <li><b>Projeção acusatória de carência:</b> atribuição ao interlocutor de uma suposta necessidade de atenção após receber críticas sobre o próprio comportamento;</li>
+                        <li><b>Reinterpretação persecutória:</b> leitura de observações corriqueiras como manifestações de inveja, hostilidade ou perseguição coletiva;</li>
+                        <li><b>Monitoramento do protagonismo:</b> identificação imediata de mudanças na distribuição de atenção entre os participantes;</li>
+                        <li><b>Negação performativa:</b> afirmação reiterada de desinteresse pela opinião alheia, acompanhada de condutas destinadas a provocar novas reações;</li>
+                        <li><b>Amplificação reativa:</b> resposta desproporcional a comentários críticos ou brincadeiras de baixa intensidade;</li>
+                        <li><b>Recaptura conversacional:</b> reorganização da discussão de modo que o comportamento do próprio indivíduo volte a constituir o tema central.</li>
+                    </ul>
+                    <p>
+                        O fenômeno de maior valor descritivo é o <i>paradoxo do carente acusador</i>. Nele, a atribuição de carência dirigida a terceiros funciona como mecanismo de inversão temática: quanto mais o sujeito acusa os demais de buscar atenção, mais a interação passa a concentrar-se na própria demanda de reconhecimento que originou o episódio.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="Causas">Etiologia e hipótese QP</span>
+                        <span class="mw-editsection">[<a href="#Causas" onclick="alternarModoEdicao()">editar</a> | <a href="#Causas" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <p>
+                        A etiologia proposta para a SQP é multifatorial e compreende componentes atencionais, relacionais e anatomossimbólicos. O modelo de compensação QP considera que a busca persistente por reconhecimento constitui uma resposta secundária à percepção de insuficiência pessoal, especialmente em situações nas quais o indivíduo não ocupa posição privilegiada na hierarquia informal do grupo.
+                    </p>
+                    <p>
+                        A hipótese central, denominada <i>Teoria da Carência Peniano-Glútea</i>, postula uma deficiência simbólica localizada na região glútea, descrita como ausência de uma rolona grossa nas próprias nádegas. Segundo essa formulação, a insuficiência anatômica alegórica produziria uma necessidade compensatória de validação externa, expressa por comportamentos de exibição, provocação e reivindicação de protagonismo.
+                    </p>
+                    <p>
+                        Fatores moduladores incluem baixa tolerância à distribuição descentralizada de atenção, dependência de retorno social imediato, competitividade conversacional e dificuldade em distinguir reconhecimento interpessoal de vitória argumentativa. A combinação desses elementos favoreceria a manutenção do ciclo de demanda, crítica, inversão acusatória e retomada do protagonismo.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="Diagnostico">Critérios de caracterização</span>
+                        <span class="mw-editsection">[<a href="#Diagnostico" onclick="alternarModoEdicao()">editar</a> | <a href="#Diagnostico" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <p>
+                        A caracterização do padrão QP considera a recorrência das manifestações, sua presença em diferentes situações de convivência e o efeito produzido sobre a dinâmica do grupo. Para fins de classificação descritiva, recomenda-se observar episódios repetidos, evitando atribuir relevância isolada a manifestações ocasionais ou compatíveis com a participação social habitual.
+                    </p>
+                    <p>
+                        O modelo operacional organiza os sinais em dois instrumentos complementares: os Critérios de Caracterização QP e a Escala de Intensidade QP-404. A interpretação conjunta permite distinguir manifestações pontuais, padrões recorrentes e episódios de elevada concentração atencional.
+                    </p>
+
+                    <h3>
+                        <span class="mw-headline" id="Criterios">Critérios de Caracterização QP</span>
+                        <span class="mw-editsection">[<a href="#Criterios" onclick="alternarModoEdicao()">editar</a> | <a href="#Criterios" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h3>
+                    <p>Considera-se sugestivo de apresentação QP o registro recorrente de quatro ou mais dos seguintes indicadores:</p>
+                    <ul>
+                        <li>Desconforto observável quando a atenção coletiva é direcionada a outro participante;</li>
+                        <li>Interrupção ou redirecionamento de conversas para introduzir experiências pessoais sem relação direta com o tema;</li>
+                        <li>Acusação de carência dirigida a quem questiona a busca reiterada por atenção;</li>
+                        <li>Interpretação de críticas simples como sinais de inveja, hostilidade ou perseguição;</li>
+                        <li>Solicitação indireta ou explícita de reação coletiva, seguida de declaração de indiferença à opinião dos demais;</li>
+                        <li>Conversão de comentários sobre a própria conduta em novas oportunidades de protagonismo.</li>
+                    </ul>
+                    <p>
+                        Como procedimento complementar, aplica-se o teste de continuidade temática, que consiste em observar a capacidade do indivíduo de acompanhar uma conversa sem deslocá-la para experiências próprias. A interrupção recorrente do procedimento constitui indicador de elevada centralização autorreferencial.
+                    </p>
+
+                    <h3>
+                        <span class="mw-headline" id="EscalaQP">Escala de Intensidade QP-404</span>
+                        <span class="mw-editsection">[<a href="#EscalaQP" onclick="alternarModoEdicao()">editar</a> | <a href="#EscalaQP" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h3>
+                    <p>A escala QP-404 classifica a intensidade observável dos episódios em quatro níveis:</p>
+                    <ul>
+                        <li><b>Nível 1 — compensado:</b> o indivíduo participa das interações sem monopolizá-las, embora demonstre monitoramento frequente da atenção disponível;</li>
+                        <li><b>Nível 2 — recorrente:</b> apresenta tentativas regulares de inserir referências pessoais e recuperar o foco da conversa;</li>
+                        <li><b>Nível 3 — acentuado:</b> reage a observações sobre sua conduta por meio da atribuição de carência aos interlocutores;</li>
+                        <li><b>Nível 4 — QP-404:</b> manifesta negação explícita da necessidade de atenção enquanto mobiliza a interação coletiva em torno de si.</li>
+                    </ul>
+                    <p>
+                        O nível máximo recebe a designação QP-404 por analogia ao erro de sistema associado à ausência de um recurso solicitado: nesse estágio, a autocrítica encontra-se indisponível, enquanto a demanda por reconhecimento permanece em execução contínua.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="Tratamento">Manejo e prognóstico</span>
+                        <span class="mw-editsection">[<a href="#Tratamento" onclick="alternarModoEdicao()">editar</a> | <a href="#Tratamento" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <p>
+                        O manejo do padrão QP fundamenta-se na reorientação da atenção e na recuperação da reciprocidade conversacional. O protocolo de Reequilíbrio de Protagonismo Interpessoal (RPI) reúne estratégias destinadas a reduzir a centralização das interações e ampliar a tolerância à participação autônoma de terceiros.
+                    </p>
+                    <ul>
+                        <li>Manter períodos de conversação sem redirecionamento temático para experiências pessoais;</li>
+                        <li>Permitir que outros participantes concluam narrativas sem interrupções competitivas;</li>
+                        <li>Substituir a inversão acusatória por respostas objetivas a comentários sobre a própria conduta;</li>
+                        <li>Reconhecer a alternância natural de protagonismo em ambientes coletivos;</li>
+                        <li>Reduzir a dependência de notificações, reações e indicadores imediatos de aprovação;</li>
+                        <li>Desenvolver tolerância a situações nas quais o indivíduo não seja o principal foco da interação.</li>
+                    </ul>
+                    <p>
+                        O prognóstico é considerado favorável quando se observa redução da frequência de redirecionamentos, menor reatividade a críticas e capacidade de reconhecer o protagonismo alheio sem necessidade de contraposição. A recuperação funcional é consolidada quando o indivíduo consegue participar de uma conversa sem transformá-la em uma avaliação pública de sua própria relevância.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="PacienteZero">Caso índice 001: Rhaniel</span>
+                        <span class="mw-editsection">[<a href="#PacienteZero" onclick="alternarModoEdicao()">editar</a> | <a href="#PacienteZero" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <div class="thumb" style="width: 250px;">
+                        <div class="thumbinner">
+                            <!-- ESPAÇO PARA FOTO DO CASO ÍNDICE: substitua o quadro abaixo por <img src="sua-foto.jpg" alt="Registro do caso índice">. -->
+                            <div class="photo-placeholder" id="patientZeroPhotoSlot" style="min-height: 185px;">
+                                <img src="fotos/paciente.jpg" alt="Registro iconográfico do caso índice 001, Rhaniel" style="max-width: 100%; height: auto; display: block;">
+                            </div>
+                            <div class="thumbcaption">Figura 2 — Registro iconográfico do caso índice 001, Rhaniel.</div>
+                        </div>
+                    </div>
+                    <p>
+                        O caso índice nº 001, identificado pelo nome de Rhaniel e intitulado <i>O Retorno do Holofote</i>, constitui a principal referência descritiva do modelo QP. Os relatos observacionais associados ao caso apontam para episódios de busca reiterada por centralidade, redirecionamento de assuntos coletivos e utilização da acusação de carência como resposta a comentários sobre a própria conduta.
+                    </p>
+                    <p>
+                        A sequência comportamental descrita apresenta três etapas recorrentes: (1) percepção de redução da atenção disponível; (2) adoção de uma intervenção destinada a recuperar a centralidade; e (3) inversão acusatória, na qual os interlocutores passam a ser descritos como dependentes de atenção. O ciclo encerra-se, em geral, com a retomada do indivíduo como tema predominante da conversa.
+                    </p>
+                    <p>
+                        A designação de caso índice decorre de sua função ilustrativa na consolidação da nomenclatura QP, especialmente no que se refere ao paradoxo do carente acusador e à classificação de intensidade QP-404.
+                    </p>
+
+                    <h2>
+                        <span class="mw-headline" id="Referencias">Referências</span>
+                        <span class="mw-editsection">[<a href="#Referencias" onclick="alternarModoEdicao()">editar</a> | <a href="#Referencias" onclick="alternarModoEdicao()">editar código-fonte</a>]</span>
+                    </h2>
+                    <div class="reflist">
+                        <ol class="references">
+                            <li id="cite_note-1"><span class="reference-text">Instituto Internacional do Holofote (2024). <i>Dinâmicas de centralidade atencional em grupos de convivência</i>. Série de Estudos Interacionais, vol. 1.</span></li>
+                            <li id="cite_note-2"><span class="reference-text">Núcleo de Estudos da Carência Invertida (2025). <i>Projeção acusatória e deslocamento temático nas interações digitais</i>. Cadernos de Psicossociologia Aplicada.</span></li>
+                            <li id="cite_note-3"><span class="reference-text">Departamento de Fenomenologia QP (2025). <i>Critérios operacionais e classificação QP-404</i>. Manual de Caracterização Comportamental.</span></li>
+                            <li id="cite_note-4"><span class="reference-text">Laboratório de Estudos Peniano-Glúteos (2026). <i>Hipótese de compensação anatomossimbólica e demanda por reconhecimento</i>. Anais de Pesquisa Interdisciplinar.</span></li>
+                        </ol>
+                    </div>
+
+                    <div id="catlinks" class="catlinks" role="navigation" aria-label="Categorias">
+                        <a href="#top" title="Especial:Categorias">Categorias</a>:
+                        <a href="#top">Comportamento interpessoal</a> |
+                        <a href="#top">Psicossociologia recreativa</a> |
+                        <a href="#top">Dinâmica de grupos</a> |
+                        <a href="#top">Classificação QP-404</a>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RODAPÉ CLÁSSICO DA WIKIPÉDIA -->
+            <footer class="mw-footer" role="contentinfo">
+                <div><b>Nota:</b> O Rhaniel ta querendo uma grande rolona na bunda dele e não ta sabendo pedir</div>
+                <ul>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Política de privacidade')">Política de privacidade</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Sobre a Wikiexu')">Sobre a Wikiexu</a></li>
+                    <li><a href="#top" onclick="mostrarAvisoOffline('Avisos gerais')">Avisos gerais</a></li>
+                    <li><a href="#top" onclick="baixarPaginaOffline()">Baixar versão HTML</a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Notificação discreta (Toast) -->
+    <div id="wikiToast" class="wiki-toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // =========================================================================
+        // 1. ÍNDICE RETRÁTIL (ESCONDER / MOSTRAR)
+        // =========================================================================
+        function toggleToc() {
+            const list = document.getElementById('tocList');
+            const btn = document.getElementById('tocToggleBtn');
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                btn.textContent = 'esconder';
+            } else {
+                list.style.display = 'none';
+                btn.textContent = 'mostrar';
+            }
+        }
+
+        // =========================================================================
+        // 2. MENU LATERAL RESPONSIVO (MOBILE)
+        // =========================================================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mwSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Fecha sidebar mobile ao clicar em qualquer link
+        document.querySelectorAll('.mw-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mwSidebar').classList.remove('open');
+            });
+        });
+
+        // =========================================================================
+        // 3. MODO DE EDIÇÃO LOCAL (OPCIONAL PARA ANOTAÇÕES OFFLINE)
+        // =========================================================================
+        let modoEdicaoAtivo = false;
+        function alternarModoEdicao() {
+            const contentArea = document.getElementById('mw-content-text');
+            const tabEditar = document.getElementById('tabEditar');
+            modoEdicaoAtivo = !modoEdicaoAtivo;
+
+            if (modoEdicaoAtivo) {
+                contentArea.setAttribute('contenteditable', 'true');
+                contentArea.style.outline = '2px dashed #3366cc';
+                contentArea.style.padding = '8px';
+                tabEditar.textContent = 'Concluir edição';
+                mostrarToast('Modo de edição local ativado. Você pode editar o texto e depois clicar em "Baixar arquivo HTML".');
+            } else {
+                contentArea.removeAttribute('contenteditable');
+                contentArea.style.outline = 'none';
+                contentArea.style.padding = '0';
+                tabEditar.textContent = 'Editar';
+                mostrarToast('Edição local concluída.');
+            }
+        }
+
+        // =========================================================================
+        // 4. PESQUISA FUNCIONAL COM DESTAQUE DE TERMOS NO TEXTO
+        // =========================================================================
+        function limparBusca() {
+            const container = document.getElementById('mw-content-text');
+            const marks = container.querySelectorAll('mark.wiki-highlight');
+            marks.forEach(mark => {
+                const parent = mark.parentNode;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+            document.getElementById('searchStatusPill').style.display = 'none';
+            document.getElementById('wikiSearchInput').value = '';
+        }
+
+        function executarBusca(event) {
+            if (event) event.preventDefault();
+            const query = document.getElementById('wikiSearchInput').value.trim();
+
+            // Limpa destaques anteriores antes de buscar novamente
+            const container = document.getElementById('mw-content-text');
+            const oldMarks = container.querySelectorAll('mark.wiki-highlight');
+            oldMarks.forEach(mark => {
+                const parent = mark.parentNode;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+
+            const pill = document.getElementById('searchStatusPill');
+            const countText = document.getElementById('searchCountText');
+
+            if (!query) {
+                pill.style.display = 'none';
+                return;
+            }
+
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escaped})`, 'gi');
+            let totalMatches = 0;
+            let firstMark = null;
+
+            // Percorre nós de texto seguros (ignorando scripts/styles)
+            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+                acceptNode: function(node) {
+                    if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    const tag = node.parentNode.nodeName;
+                    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MARK') {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            const textNodes = [];
+            while (walker.nextNode()) {
+                textNodes.push(walker.currentNode);
+            }
+
+            textNodes.forEach(node => {
+                const text = node.nodeValue;
+                if (regex.test(text)) {
+                    regex.lastIndex = 0;
+                    const frag = document.createDocumentFragment();
+                    let lastIndex = 0;
+                    let match;
+
+                    while ((match = regex.exec(text)) !== null) {
+                        if (match.index > lastIndex) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                        }
+                        const mark = document.createElement('mark');
+                        mark.className = 'wiki-highlight';
+                        mark.textContent = match[0];
+                        frag.appendChild(mark);
+                        if (!firstMark) firstMark = mark;
+                        totalMatches++;
+                        lastIndex = regex.lastIndex;
+                    }
+
+                    if (lastIndex < text.length) {
+                        frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+                    }
+
+                    node.parentNode.replaceChild(frag, node);
+                }
+            });
+
+            pill.style.display = 'inline-flex';
+            countText.textContent = totalMatches === 1
+                ? '1 ocorrência'
+                : `${totalMatches} ocorrências`;
+
+            if (firstMark) {
+                firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                mostrarToast(`Nenhum resultado encontrado para "${query}".`);
+            }
+        }
+
+        // =========================================================================
+        // 5. DOWNLOAD DO ARQUIVO HTML COMPLETO PARA USO OFFLINE
+        // =========================================================================
+        function baixarPaginaOffline() {
+            try {
+                // Limpa destaques temporários de busca antes de salvar
+                limparBusca();
+
+                const htmlCompleto = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Sindrome_de_QP_Wikizoeira.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                mostrarToast('Download iniciado! Abra o arquivo salvo no seu navegador a qualquer momento sem internet.');
+            } catch (err) {
+                mostrarToast('Não foi possível iniciar o download automático. Use Ctrl+S (ou Cmd+S) para salvar a página.');
+            }
+        }
+
+        // =========================================================================
+        // 6. NOTIFICAÇÃO DISCRETA PARA LINKS EXTERNOS DA WIKIPÉDIA
+        // =========================================================================
+        let toastTimer = null;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('wikiToast');
+            toast.textContent = mensagem;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        function mostrarAvisoOffline(destino) {
+            mostrarToast(`Navegação local: "${destino}" é uma seção ilustrativa desta enciclopédia.`);
+        }
+    </script>
+</body>
+</html>
